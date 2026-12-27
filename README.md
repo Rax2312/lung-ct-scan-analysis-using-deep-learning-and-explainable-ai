@@ -1,4 +1,4 @@
-\# Lung CT Classification Using Deep Learning and Explainable AI
+﻿# Lung CT Classification Using Deep Learning and Explainable AI
 
 
 
@@ -6,7 +6,7 @@ A research project exploring lung CT image classification through a hybrid deep 
 
 
 
-\## Project Overview
+## Project Overview
 
 
 
@@ -14,11 +14,11 @@ This project presents a hybrid approach to classifying lung CT images into three
 
 
 
-\- Malignant
+- Malignant
 
-\- Normal
+- Normal
 
-\- Benign
+- Benign
 
 
 
@@ -30,75 +30,45 @@ The repository contains both the model training and evaluation notebook and a se
 
 
 
-\## Repository Structure
-
-
+## Repository Structure
 
 ```text
-
-Lung\_CT\_Research/
-
-│
-
-├── README.md
-
-├── .gitignore
-
-├── .gitattributes
-
-│
-
-├── Training/
-
-│   └── Lung\_CT\_Training\_and\_Evaluation.ipynb
-
-│
-
-├── LungXAI\_Streamlit\_App/
-
-│   ├── app.py
-
-│   ├── lungxai.py
-
-│   ├── requirements.txt
-
-│   ├── README.md
-
-│   ├── bundle/
-
-│   │   ├── fold0.keras
-
-│   │   ├── fold1.keras
-
-│   │   ├── fold2.keras
-
-│   │   ├── fold3.keras
-
-│   │   ├── fold4.keras
-
-│   │   ├── stacker.joblib
-
-│   │   ├── stacker\_meta.json
-
-│   │   ├── versions.json
-
-│   │   └── yolo\_nodule\_best.pt
-
-│   ├── samples/
-
-│   ├── test\_bundle.py
-
-│   └── test\_inference.py
-
-│
-
-└── Lung Cancer Classification Paper.pdf
-
+Lung_CT_Research/
+|
+|-- README.md
+|-- .gitignore
+|-- .gitattributes
+|-- Lung Cancer Classification Paper.pdf
+|
+|-- Training/
+|   |-- Lung_CT_Training_and_Evaluation.ipynb
+|
+|-- LungXAI_Streamlit_App/
+|   |-- app.py
+|   |-- lungxai.py
+|   |-- requirements.txt
+|   |-- README.md
+|   |
+|   |-- bundle/
+|   |   |-- fold0.keras
+|   |   |-- fold1.keras
+|   |   |-- fold2.keras
+|   |   |-- fold3.keras
+|   |   |-- fold4.keras
+|   |   |-- stacker.joblib
+|   |   |-- stacker_meta.json
+|   |   |-- versions.json
+|   |   |-- yolo_nodule_best.pt
+|   |
+|   |-- samples/
+|   |   |-- test_ct.png.jpg
+|   |
+|   |-- test_bundle.py
+|   |-- test_inference.py
 ```
 
 
-
-\## Model Architecture
+## Model Architecture
 
 
 
@@ -106,19 +76,19 @@ The proposed pipeline consists of the following components:
 
 
 
-1\. \*\*EfficientNetB0 CNN Ensemble:\*\* Five-fold training is used to develop an ensemble of five CNN models for extracting image-level class probabilities.
+1. **EfficientNetB0 CNN Ensemble:** Five-fold training is used to develop an ensemble of five CNN models for extracting image-level class probabilities.
 
-2\. \*\*YOLOv5s Nodule Detection:\*\* A YOLOv5s detector identifies candidate pulmonary nodules and provides detection-derived features.
+2. **YOLOv5s Nodule Detection:** A YOLOv5s detector identifies candidate pulmonary nodules and provides detection-derived features.
 
-3\. \*\*Logistic Regression Stacker:\*\* CNN probability outputs and three YOLO-derived features are combined into a six-feature representation for the stacking classifier.
+3. **Logistic Regression Stacker:** CNN probability outputs and three YOLO-derived features are combined into a six-feature representation for the stacking classifier.
 
-4\. \*\*Ensemble Prediction:\*\* Predictions from the five fold-specific stacking outputs are averaged to obtain the final classification.
+4. **Ensemble Prediction:** Predictions from the five fold-specific stacking outputs are averaged to obtain the final classification.
 
-5\. \*\*Grad-CAM:\*\* Class activation maps are generated to visualise image regions influencing CNN predictions.
+5. **Grad-CAM:** Class activation maps are generated to visualise image regions influencing CNN predictions.
 
 
 
-\## Training and Evaluation
+## Training and Evaluation
 
 
 
@@ -126,7 +96,7 @@ The `Training/` directory contains the Jupyter notebook documenting the model de
 
 
 
-\*\*Notebook:\*\* \[Lung CT Training and Evaluation](Training/Lung\_CT\_Training\_and\_Evaluation.ipynb)
+**Notebook:** [Lung CT Training and Evaluation](Training/Lung_CT_Training_and_Evaluation.ipynb)
 
 
 
@@ -134,31 +104,31 @@ The notebook covers:
 
 
 
-\- Initial EfficientNetB0 training experiment.
+- Initial EfficientNetB0 training experiment.
 
-\- Lung region detection and image preprocessing.
+- Lung region detection and image preprocessing.
 
-\- Image similarity clustering and grouped five-fold splitting.
+- Image similarity clustering and grouped five-fold splitting.
 
-\- Five-fold EfficientNetB0 training and out-of-fold (OOF) prediction generation.
+- Five-fold EfficientNetB0 training and out-of-fold (OOF) prediction generation.
 
-\- OOF prediction validation.
+- OOF prediction validation.
 
-\- YOLO dataset preparation, training, and evaluation.
+- YOLO dataset preparation, training, and evaluation.
 
-\- YOLO inference and candidate feature extraction.
+- YOLO inference and candidate feature extraction.
 
-\- Logistic Regression stacker training and model packaging.
+- Logistic Regression stacker training and model packaging.
 
-\- Experimental model comparisons and ablation analysis.
-
-
-
-\## Running the Streamlit Application
+- Experimental model comparisons and ablation analysis.
 
 
 
-The `LungXAI\_Streamlit\_App/` directory contains a standalone inference application that uses the pretrained model artifacts in its `bundle/` directory.
+## Running the Streamlit Application
+
+
+
+The `LungXAI_Streamlit_App/` directory contains a standalone inference application that uses the pretrained model artifacts in its `bundle/` directory.
 
 
 
@@ -166,17 +136,17 @@ The application does not retrain the models.
 
 
 
-\### Requirements
+### Requirements
 
 
 
-\- Python environment compatible with the saved model artifacts.
+- Python environment compatible with the saved model artifacts.
 
-\- Dependencies listed in `LungXAI\_Streamlit\_App/requirements.txt`.
+- Dependencies listed in `LungXAI_Streamlit_App/requirements.txt`.
 
 
 
-\### Installation and Execution
+### Installation and Execution
 
 
 
@@ -186,7 +156,7 @@ Navigate to the application directory:
 
 ```bash
 
-cd LungXAI\_Streamlit\_App
+cd LungXAI_Streamlit_App
 
 ```
 
@@ -220,35 +190,35 @@ The application loads the five EfficientNetB0 models, YOLOv5s weights, and train
 
 
 
-Refer to the \[Streamlit application README](LungXAI\_Streamlit\_App/README.md) for additional details.
+Refer to the [Streamlit application README](LungXAI_Streamlit_App/README.md) for additional details.
 
 
 
-\## Technologies Used
+## Technologies Used
 
 
 
-\- Python
+- Python
 
-\- TensorFlow / Keras
+- TensorFlow / Keras
 
-\- EfficientNetB0
+- EfficientNetB0
 
-\- YOLOv5s
+- YOLOv5s
 
-\- Scikit-learn
+- Scikit-learn
 
-\- OpenCV
+- OpenCV
 
-\- Grad-CAM
+- Grad-CAM
 
-\- Streamlit
+- Streamlit
 
-\- Git and Git LFS
+- Git and Git LFS
 
 
 
-\## Disclaimer
+## Disclaimer
 
 
 
