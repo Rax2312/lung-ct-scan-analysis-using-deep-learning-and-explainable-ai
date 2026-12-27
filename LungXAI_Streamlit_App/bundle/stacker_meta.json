@@ -1,0 +1,18 @@
+{
+  "class_names": [
+    "Bengin cases",
+    "Malignant cases",
+    "Normal cases"
+  ],
+  "features": [
+    "log_p_Bengin cases",
+    "log_p_Malignant cases",
+    "log_p_Normal cases",
+    "yolo_max_conf",
+    "yolo_n_boxes_conf>=0.25",
+    "yolo_sqrt_max_box_area_normalised"
+  ],
+  "prob_floor": 0.0001,
+  "yolo_input": "body crop at 640 px",
+  "yolo_predict_conf_floor": 0.05
+}
